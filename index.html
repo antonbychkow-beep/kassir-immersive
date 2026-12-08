@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ваш Кассир — иммерсив</title>
 <meta name="claude:search" content="Иммерсивная посадочная страница производителя терминалов самообслуживания. Терминал собран из тысяч светящихся частиц, поворачивается за мышью и разлетается вокруг курсора, при прокрутке разбирается на детали, превращается в глобус доставки и в надпись. Тёмный фон, оранжевый акцент, фото с пиксельным эффектом под курсором. Похоже на 3D-сайты агентств с частицами и scrollytelling.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/SofiaSansExtraCondensed-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE: прямой, заводской, без рекламы
    IDEA: терминал как живой объект из частиц, который слушает мышь
@@ -157,7 +157,7 @@ footer{position:relative;z-index:2;padding:26px max(5vw,16px);border-top:1px sol
 </main>
 <footer><span>© 2014–2026 Технологии Вендинга Евразия</span><span>Сделано в Тольятти</span></footer>
 <div class="lbl" data-p="2"><span>СЕНСОРНЫЙ ЭКРАН</span></div><div class="lbl" data-p="3"><span>ЭКВАЙРИНГ И ПИН-ПАД</span></div><div class="lbl" data-p="4"><span>КУПЮРОПРИЁМНИК</span></div><div class="lbl" data-p="5"><span>ПРИНТЕР ЧЕКОВ</span></div><div class="lbl" data-p="1"><span>ВЕРХНИЙ МОДУЛЬ</span></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/three.min.js"></script>
 <script>
 {
 const R=Math.random,PI=Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
