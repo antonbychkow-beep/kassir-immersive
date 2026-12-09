@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://antonbychkow-beep.github.io/kassir-immersive/sitemap-index.xml

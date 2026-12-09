@@ -1,0 +1,505 @@
+---
+import '../styles/site.css';
+
+const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const p = (n: string) => `${B}photos/${n}`;
+const SITE = 'https://antonbychkow-beep.github.io/kassir-immersive/';
+
+const title = 'Ваш Кассир: терминалы самообслуживания от производителя из Тольятти';
+const description =
+  'Платёжные терминалы для АЗС, электронные кассиры и терминалы для барбершопов. Собственное производство в Тольятти с 2014 года, тест каждого устройства, отгрузка в 80+ городов России и СНГ.';
+
+const nav = [
+  ['Каталог', '#catalog'],
+  ['Решения', '#anatomy'],
+  ['Проекты', '#projects'],
+  ['Отгрузки', '#delivery'],
+  ['О компании', '#factory'],
+  ['Контакты', '#contacts'],
+];
+
+const nodes = [
+  { n: '01', t: 'Экран 17″', tag: 'сенсор', d: 'Промышленный сверхъяркий экран читается даже на солнце. Интерфейс собираем под вашу услугу.', x: 47.8, y: 52.9 },
+  { n: '02', t: 'Эквайринг PAX IM20', tag: 'Visa / Мир / СБП', d: 'Карты, телефоны и СБП. Деньги приходят на расчётный счёт без участия кассира.', x: 60.9, y: 52.9 },
+  { n: '03', t: 'Купюроприёмник', tag: 'CashCode', d: 'Сертифицирован Банком России. Принимает наличные, если клиенту так удобнее.', x: 50, y: 65.4 },
+  { n: '04', t: 'Брендирование', tag: 'лого и цвет', d: 'Красим корпус и делаем табличку в цветах вашего бренда прямо на заводе.', x: 52, y: 41 },
+  { n: '05', t: 'Фискальный принтер', tag: '54-ФЗ', d: 'Custom VKP80-2: быстрая и чёткая печать чеков, полное соответствие 54-ФЗ.', x: 50, y: 60.9 },
+  { n: '06', t: 'Антивандальный корпус', tag: 'улица', d: 'Металл с утеплением, обогревом и отводом тепла. Работает на улице круглый год.', x: 50, y: 80 },
+];
+
+const catalog = [
+  {
+    n: '01', img: 'cat-azs.webp', tags: ['Для АЗС'], hit: false,
+    t: ['Платёжный терминал', 'для АЗС'],
+    d: 'Оплата топлива без кассира: водитель платит быстро и без очередей.',
+    chips: ['Без очередей', 'Работает в любую погоду', 'Интеграция с ПО АЗС'],
+    specs: [['Экран', 'Промышленный, сверхъяркий 17″'], ['Банковский терминал', 'PAX IM20'], ['Купюроприёмник', 'Сертифицирован Банком России'], ['Термопринтер', 'Custom VKP80-2'], ['Компьютер', 'Промышленный'], ['Корпус', 'Антивандальный, с утеплением'], ['Климат-система', 'Обогрев и отвод тепла']],
+    opt: 'Для АЗС',
+  },
+  {
+    n: '02', img: 'cat-barber.webp', tags: ['Салоны красоты'], hit: true,
+    t: ['Терминал', 'для барбершопа'],
+    d: 'Оплата услуг, аналитика по мастерам, лояльность и управление со смартфона.',
+    chips: ['Аналитика по мастерам', 'Управление со смартфона', 'Лояльность и бонусы'],
+    specs: [['Монитор', 'ACER 17″ или аналог'], ['Сенсорное стекло', 'ИК 17″'], ['Купюроприёмник', 'CashCode'], ['Ёмкость кассет', '1500 купюр'], ['Термопринтер', 'Custom'], ['Габариты', '1400 × 500 × 300 мм'], ['Вес', '75 кг']],
+    opt: 'Барбершоп',
+  },
+  {
+    n: '03', img: 'cat-kassir.webp', tags: ['Общепит и сервис'], hit: false,
+    t: ['Электронный', 'кассир'],
+    d: 'Самостоятельная кассовая зона: карты, СБП, фискальный принтер по 54-ФЗ.',
+    chips: ['iiko', 'R-Keeper', 'Киноплан', '1С', 'Общепит', 'Кинотеатры', 'Автомойки', 'Парковки'],
+    specs: [['Оплата', 'Карты, смартфон, СБП'], ['Фискализация', '54-ФЗ'], ['Режим работы', '24/7'], ['Габариты', '1430 × 520 × 320 мм'], ['Вес', '65 кг'], ['Мощность', '250 Вт'], ['Температура', 'от +10 до +40 °C']],
+    opt: 'Электронный кассир',
+  },
+];
+
+const also = ['Терминалы инкассации', 'Интерактивные инфокиоски', 'Комплектующие', 'Техническое обслуживание'];
+const marquee = ['Электронные кассиры', 'Терминалы инкассации', 'Инфокиоски', 'Комплектующие', 'Техобслуживание', 'Терминалы для АЗС'];
+
+const prodRow = [
+  ['prod-kassiry.webp', 'Электронные кассиры в цеху'],
+  ['prod-kiosks.webp', 'Партия киосков'],
+  ['prod-assembly.webp', 'Сборка киосков'],
+  ['prod-test.webp', 'Финальный тест'],
+];
+const prodSteps = [
+  ['Сборка', 'Корпус и узлы на своём заводе'],
+  ['Настройка ПО', 'Под ваш бизнес и способы оплаты'],
+  ['Тест 100%', 'Каждое устройство перед отгрузкой'],
+  ['Отгрузка', 'Любой ТК в 80+ городов'],
+];
+
+const projects = [
+  { img: 'pr-azs.webp', t: 'АЗС', s: 'Терминал самообслуживания', c: 'a' },
+  { img: 'pr-avtoazs.webp', t: 'АвтоАЗС', s: 'Оплата топлива', c: 'b' },
+  { img: 'pr-pay.webp', t: 'Платёжные терминалы', s: '', c: 'c' },
+  { img: 'pr-brand.webp', t: 'В цвет бренда', s: '', c: 'd' },
+  { img: 'pr-kassy.webp', t: 'Кассы самообслуживания', s: 'Графит и оранжевый', c: 'e' },
+  { img: 'pr-kassiry.webp', t: 'Электронные кассиры', s: 'Серия для ритейла', c: 'f' },
+  { img: 'pr-azs2.webp', t: 'АЗС', s: 'Терминал у топливных колонок', c: 'g' },
+  { img: 'pr-wash.webp', t: 'Автомойка', s: 'Оплата без администратора', c: 'g' },
+  { img: 'pr-salon.webp', t: 'Салоны', s: 'Терминалы с рекламным экраном', c: 'g' },
+  { img: 'pr-stand.webp', t: 'На стойке', s: 'Компактная серия', c: 'g' },
+];
+
+const tk = ['СДЭК', 'ПЭК', 'Деловые Линии', 'КИТ', 'Байкал Сервис'];
+const payWays = [
+  ['Безналичный перевод', 'По расчётному счёту для юрлиц и ИП'],
+  ['Электронные платёжные системы', 'Онлайн, без визита в офис'],
+  ['Наличными в кассу', 'В офисе завода в Тольятти'],
+];
+const orderSteps = [
+  ['Заявка', 'Уточняем задачу и комплектацию', false],
+  ['Счёт', 'Менеджер выставит после согласования', false],
+  ['Аванс 70%', 'Запускаем терминал в производство', true],
+  ['Сборка и тест', 'Проверяем каждое устройство', false],
+  ['Остаток 30%', 'И отгружаем в ваш город', true],
+];
+const interests = ['Для АЗС', 'Электронный кассир', 'Барбершоп', 'Инфокиоск', 'Комплектующие'];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': SITE + '#org',
+      name: 'Ваш Кассир',
+      legalName: 'ООО «СДЕЛАНО В ТОЛЬЯТТИ»',
+      url: SITE,
+      logo: SITE + 'photos/logo.png',
+      foundingDate: '2014',
+      email: 't-vending.ns@mail.ru',
+      taxID: '6382105814',
+      address: { '@type': 'PostalAddress', addressLocality: 'Тольятти', streetAddress: 'ул. Индустриальная, д. 4, офис 126', addressCountry: 'RU' },
+      contactPoint: [
+        { '@type': 'ContactPoint', telephone: '+7-937-187-92-27', contactType: 'sales', areaServed: ['RU'], availableLanguage: 'ru' },
+        { '@type': 'ContactPoint', telephone: '+7-917-964-91-72', contactType: 'purchasing', availableLanguage: 'ru' },
+      ],
+    },
+    {
+      '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'Ваш Кассир', inLanguage: 'ru-RU', publisher: { '@id': SITE + '#org' },
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Каталог терминалов',
+      itemListElement: catalog.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Product',
+          name: c.t.join(' '),
+          description: c.d,
+          image: SITE + 'photos/' + c.img,
+          brand: { '@type': 'Brand', name: 'Ваш Кассир' },
+          manufacturer: { '@id': SITE + '#org' },
+          additionalProperty: c.specs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: v })),
+        },
+      })),
+    },
+  ],
+};
+
+const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const arrowUp = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const diamond = `<svg class="dia" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5z" fill="currentColor"/></svg>`;
+const star = `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={SITE} />
+  <meta name="theme-color" content="#0A0D14" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Ваш Кассир" />
+  <meta property="og:title" content="Терминалы, которые продают 24/7 без кассира" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={SITE} />
+  <meta property="og:image" content={SITE + 'photos/og.jpg'} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href={p('logo.png')} />
+  <link rel="apple-touch-icon" href={p('logo.png')} />
+  <link rel="preload" href={`${B}fonts/SofiaSansExtraCondensed-900-cyrillic.woff2`} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={`${B}fonts/Onest-400-cyrillic.woff2`} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={p('hero.webp')} as="image" fetchpriority="high" />
+  <link rel="stylesheet" href={`${B}fonts/fonts.css`} />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+
+  <header class="hdr" id="hdr">
+    <div class="wrap hdr__in">
+      <a class="logo" href="#top" aria-label="Ваш Кассир, на главную">
+        <img src={p('logo.png')} alt="" width="44" height="44" />
+        <span><b>Ваш Кассир</b><small>завод терминалов</small></span>
+      </a>
+      <nav class="nav" aria-label="Основное меню">
+        {nav.map(([t, h]) => <a href={h}>{t}</a>)}
+      </nav>
+      <a class="hdr__tel" href="tel:+79371879227">8 (937) 187-92-27</a>
+      <a class="btn btn--sm" href="#request">Получить предложение</a>
+      <a class="hdr__call" href="tel:+79371879227" aria-label="Позвонить">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+    </div>
+    <div class="mnav" id="mnav" hidden>
+      <nav aria-label="Мобильное меню">{nav.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
+      <a class="mnav__tel" href="tel:+79371879227">8 (937) 187-92-27</a>
+      <a class="btn" href="#request">Получить предложение <span class="btn__ic">{<Fragment set:html={arrow} />}</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section class="hero" id="top">
+      <div class="hero__media" aria-hidden="true">
+        <img src={p('hero.webp')} alt="" width="1200" height="1600" fetchpriority="high" />
+        <i class="br br--tr"></i><i class="br br--br"></i>
+      </div>
+      <div class="hero__ghost" aria-hidden="true">24/7</div>
+      <div class="wrap hero__in">
+        <p class="kicker"><span class="kicker__box">С 2014</span>Собственное производство в Тольятти</p>
+        <h1 class="hero__h">
+          <span>Терминалы,</span>
+          <span>которые</span>
+          <span><em>продают</em> <span class="pill247" aria-label="круглосуточно">24/7<i></i></span></span>
+          <span>без кассира</span>
+        </h1>
+        <p class="hero__lead">Платёжные терминалы, электронные кассиры и инфокиоски. Проектируем, собираем и тестируем на своём заводе, отгружаем в ваш город.</p>
+        <div class="hero__cta">
+          <a class="btn btn--lg" href="#request">Подобрать терминал <span class="btn__ic">{<Fragment set:html={arrow} />}</span></a>
+          <a class="btn btn--ghost btn--lg" href="#catalog">Смотреть каталог</a>
+        </div>
+        <ul class="hero__stats">
+          <li><b>80+</b><span>городов РФ и СНГ</span></li>
+          <li><b>100%</b><span>тест перед отгрузкой</span></li>
+          <li><b>24/7</b><span>без персонала</span></li>
+        </ul>
+      </div>
+      <div class="stamp" aria-hidden="true"><span>{<Fragment set:html={star} />}Сделано<br />в Тольятти</span></div>
+    </section>
+
+    <!-- 02 ANATOMY -->
+    <section class="anat dark-grid" id="anatomy">
+      <div class="wrap anat__in">
+        <div class="anat__l">
+          <p class="kicker"><span class="kicker__box">02</span>Анатомия терминала</p>
+          <h2 class="h2">Всё<br />внутри<br /><em>своё</em></h2>
+          <p class="txt">«Железо» и ПО от нас, без посредников. Корпуса, сборка и настройка на заводе в Тольятти. Все узлы терминала на виду.</p>
+          <div class="po reveal">
+            <h3>Своё ПО</h3>
+            <p>Статистика продаж, удалённое управление и уведомления о каждой транзакции</p>
+            <div class="po__int"><span>Интеграции</span><b>iiko</b><b>R-Keeper</b><b>1С</b></div>
+          </div>
+        </div>
+        <figure class="anat__ph">
+          <i class="br br--tl"></i><i class="br br--br"></i>
+          <div class="anat__img">
+            <img src={p('anatomy.webp')} alt="Платёжный терминал самообслуживания на АЗС" width="1000" height="1333" loading="lazy" />
+            {nodes.map((n) => (
+              <button class="hot" style={`left:${n.x}%;top:${n.y}%`} data-node={n.n} aria-label={`${n.n}. ${n.t}`}>{n.n}</button>
+            ))}
+            <figcaption>Платёжный терминал для АЗС</figcaption>
+          </div>
+        </figure>
+        <ol class="anat__list">
+          {nodes.map((n) => (
+            <li data-node={n.n}>
+              <span class="anat__n">{n.n}</span>
+              <div>
+                <div class="anat__top"><h3>{n.t}</h3><span class="tag">{n.tag}</span></div>
+                <p>{n.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 CATALOG -->
+    <section class="cat light" id="catalog">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker"><span class="kicker__box">03</span>Каталог</p>
+            <h2 class="h2 h2--ink">Оборудование<br />под <span class="h2__pill"><img src={p('pill.webp')} alt="" width="500" height="667" loading="lazy" /></span> <em>задачу</em></h2>
+          </div>
+          <p class="sec-head__txt">Три направления, с которых чаще всего начинают. Корпус, табличку и ПО собираем под ваш бизнес.</p>
+        </div>
+        <div class="cards">
+          {catalog.map((c) => (
+            <article class="card reveal">
+              <div class="card__ph">
+                <img src={p(c.img)} alt={c.t.join(' ')} width="900" height="1200" loading="lazy" />
+                <div class="card__tags">{c.tags.map((t) => <span>{t}</span>)}{c.hit && <span class="hit">Хит продаж</span>}</div>
+                <span class="card__num" aria-hidden="true">{c.n}</span>
+              </div>
+              <div class="card__body">
+                <h3>{c.t[0]}<br />{c.t[1]}</h3>
+                <p class="card__d">{c.d}</p>
+                <ul class="chips">{c.chips.map((ch) => <li>{ch}</li>)}</ul>
+                <dl class="specs">{c.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                <div class="card__foot">
+                  <div class="price"><small>Цена</small><b>По запросу</b></div>
+                  <a class="btn btn--md" href="#request" data-interest={c.opt}>Заявка на расчёт <span class="btn__ic">{<Fragment set:html={arrowUp} />}</span></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="also"><span class="also__l">Также производим</span>{also.map((a) => <span class="also__i">{<Fragment set:html={diamond} />}{a}</span>)}</p>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          {[0, 1].map(() => <div class="marquee__grp">{marquee.map((m) => <span>{m}{<Fragment set:html={star} />}</span>)}</div>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 FACTORY -->
+    <section class="fac" id="factory">
+      <div class="wrap">
+        <div class="fac__head">
+          <div>
+            <p class="kicker"><span class="kicker__box">04</span>Производство</p>
+            <h2 class="h2">Производим,<br />тестируем<br /><em>и отгружаем сами</em></h2>
+          </div>
+          <div class="fac__twelve">
+            <div class="outline-num" aria-hidden="true">12</div>
+            <p class="mono">Лет делаем терминалы<br />на своём заводе</p>
+            <p class="txt">Не перепродаём чужое: от чертежа корпуса до упаковки всё проходит через наш цех. Поэтому знаем каждый винт и отвечаем за сроки.</p>
+          </div>
+        </div>
+        <div class="fac__grid">
+          <figure class="ph ph--big reveal"><img src={p('prod-batch.webp')} alt="Партия терминалов перед отгрузкой" loading="lazy" width="1400" height="1050" /><figcaption>Партия перед отгрузкой</figcaption></figure>
+          <figure class="ph ph--pink reveal"><img src={p('prod-pink.webp')} alt="Корпуса терминалов в цвет бренда" loading="lazy" width="700" height="933" /></figure>
+          <figure class="ph ph--sm reveal"><img src={p('prod-line.webp')} alt="Терминалы на производстве" loading="lazy" width="700" height="525" /></figure>
+          <div class="fac__80 reveal"><b><span data-count="80">80</span>+</b><p>городов РФ и СНГ, куда уже отгружали</p></div>
+        </div>
+        <div class="fac__row">
+          {prodRow.map(([img, cap]) => <figure class="ph reveal"><img src={p(img)} alt={cap} loading="lazy" width="700" height="525" /><figcaption>{cap}</figcaption></figure>)}
+        </div>
+        <ol class="tl tl--4">
+          {prodSteps.map(([t, s], i) => (
+            <li class={i < 3 ? 'on' : ''}><span class="tl__dot">0{i + 1}</span><h3>{t}</h3><p>{s}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 PROJECTS -->
+    <section class="proj light" id="projects">
+      <div class="wrap">
+        <div class="sec-head sec-head--end">
+          <div>
+            <p class="kicker"><span class="kicker__box">05</span>Проекты и отгрузки</p>
+            <h2 class="h2 h2--ink">Наши терминалы<br /><em>уже работают</em></h2>
+          </div>
+          <div class="proj__80"><b><span data-count="80">80</span>+</b><p class="mono">Городов России и СНГ,<br />куда мы отгрузили терминалы</p></div>
+        </div>
+        <div class="bento">
+          {projects.map((pr) => (
+            <figure class={`tile tile--${pr.c} reveal`}>
+              <img src={p(pr.img)} alt={`${pr.t}${pr.s ? ': ' + pr.s.toLowerCase() : ''}`} loading="lazy" />
+              <figcaption><b>{pr.t}</b>{pr.s && <span>{pr.s}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 DELIVERY + immersive globe -->
+    <section class="dlv dark-grid" id="delivery">
+      <div class="wrap">
+        <div class="dlv__head">
+          <div>
+            <p class="kicker"><span class="kicker__box">06</span>Условия работы</p>
+            <h2 class="h2">Оплата<br /><em>и доставка</em></h2>
+          </div>
+          <div class="globe" id="globe" aria-hidden="true">
+            <canvas></canvas>
+            <span class="globe__cap"><i></i>Тольятти → 80+ городов</span>
+            <span class="globe__hint">Наведите курсор</span>
+          </div>
+          <p class="txt dlv__txt">Работаем по предоплате, отгружаем любой транспортной компанией. Счёт выставит менеджер после согласования деталей.</p>
+        </div>
+
+        <div class="route reveal">
+          <div class="route__from">
+            <p class="mono route__lbl"><img src={p('logo.png')} alt="" width="18" height="18" />Ваш Кассир, завод</p>
+            <b>Тольятти</b>
+            <p>Производство и склад, отсюда отгружаем</p>
+          </div>
+          <div class="route__arc" aria-hidden="true">
+            <svg viewBox="0 0 520 140" preserveAspectRatio="none"><path id="arcp" d="M10 130 C 140 10, 380 10, 510 130" fill="none" stroke="#FF7200" stroke-width="2.5" /></svg>
+            <span class="route__end route__end--a"></span><span class="route__end route__end--b"></span>
+            <span class="route__truck"><svg viewBox="0 0 24 24"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" fill="currentColor"/><circle cx="17" cy="17" r="2" fill="currentColor"/></svg></span>
+          </div>
+          <div class="route__to">
+            <p class="mono route__lbl">Куда</p>
+            <b>Ваш город</b>
+            <p>Россия и СНГ, любая ТК</p>
+          </div>
+          <div class="route__bottom">
+            <span class="mono">Транспортные компании</span>
+            <ul class="chips chips--dark">{tk.map((t) => <li>{t}</li>)}</ul>
+            <ul class="route__terms"><li>Оплата перевозки при получении</li><li>Или включим доставку в счёт</li></ul>
+          </div>
+        </div>
+
+        <div class="pay">
+          <div class="pay__70 reveal">
+            <p class="mono">Аванс от стоимости</p>
+            <div class="pay__big"><b>70%</b><p>Остаток после подтверждения готовности оборудования</p></div>
+            <div class="bar"><i></i></div>
+            <div class="bar__lbl mono"><span>70% аванс</span><span>30% после готовности</span></div>
+          </div>
+          <div class="pay__ways reveal">
+            <h3>Как оплатить</h3>
+            <ul>{payWays.map(([t, s]) => <li><span class="ok">{<Fragment set:html={check} />}</span><div><b>{t}</b><span>{s}</span></div></li>)}</ul>
+          </div>
+        </div>
+
+        <div class="order reveal">
+          <p class="mono">Как проходит заказ</p>
+          <ol class="tl tl--5">
+            {orderSteps.map(([t, s, hl], i) => (
+              <li class={`${i < 2 ? 'on' : ''} ${hl ? 'hl' : ''}`}><span class="tl__dot">0{i + 1}</span><h3>{t}</h3><p>{s}</p></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 REQUEST -->
+    <section class="req" id="request">
+      <div class="req__ghost" aria-hidden="true">Заявка</div>
+      <div class="wrap req__in">
+        <div class="req__l" id="contacts">
+          <p class="kicker kicker--ink"><span class="kicker__box">07</span>Связаться с нами</p>
+          <h2 class="h2 req__h">Подберём<br />терминал<br /><em>под задачу</em></h2>
+          <p class="req__txt">Расскажите о бизнесе: предложим терминал, рассчитаем стоимость и сроки изготовления.</p>
+          <div class="req__tels">
+            <div><span class="mono">Отдел продаж</span><a href="tel:+79371879227">8 (937) 187-92-27</a></div>
+            <div><span class="mono">Отдел закупок</span><a href="tel:+79179649172">8 (917) 964-91-72</a></div>
+          </div>
+          <a class="mail" href="mailto:t-vending.ns@mail.ru">t-vending.ns@mail.ru</a>
+        </div>
+
+        <form class="form" id="form" novalidate>
+          <div class="form__main">
+            <h3>Ваша заявка</h3>
+            <p class="form__sub">Менеджер свяжется, уточнит задачу и подготовит расчёт</p>
+            <div class="fld">
+              <label for="f-name">Имя</label>
+              <input id="f-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required minlength="2" />
+              <span class="err" aria-live="polite"></span>
+            </div>
+            <div class="fld">
+              <label for="f-tel">Телефон</label>
+              <input id="f-tel" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required />
+              <span class="err" aria-live="polite"></span>
+            </div>
+            <fieldset class="fld">
+              <legend>Что интересует</legend>
+              <div class="opts">
+                {interests.map((t, i) => (
+                  <label class="opt"><input type="checkbox" name="interest" value={t} checked={i === 0} /><span>{t}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset class="fld">
+              <legend>Кто вы</legend>
+              <div class="seg">
+                {['Бизнес', 'Сеть', 'Дилер'].map((t, i) => (
+                  <label><input type="radio" name="who" value={t} checked={i === 0} /><span>{t}</span></label>
+                ))}
+                <i class="seg__thumb" aria-hidden="true"></i>
+              </div>
+            </fieldset>
+            <label class="agree"><input type="checkbox" name="agree" id="f-agree" checked required /><span class="box">{<Fragment set:html={check} />}</span>Согласен с политикой конфиденциальности</label>
+            <span class="err err--agree" aria-live="polite"></span>
+            <button class="submit" type="submit"><span>Отправить заявку</span><span class="submit__ic">{<Fragment set:html={arrow} />}</span></button>
+            <p class="form__note mono">Не передаём данные третьим лицам</p>
+          </div>
+          <div class="form__ok" role="status" aria-live="polite" hidden>
+            <span class="form__okic">{<Fragment set:html={check} />}</span>
+            <h3>Заявка отправлена</h3>
+            <p>Спасибо, <b data-name></b>! Менеджер перезвонит на номер <b data-phone></b> в рабочее время и подготовит расчёт.</p>
+            <button type="button" class="btn btn--ghost-ink" data-reset>Отправить ещё одну</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__top">
+        <div class="ftr__brand">
+          <a class="logo" href="#top"><img src={p('logo.png')} alt="" width="44" height="44" loading="lazy" /><span><b>Ваш Кассир</b><small>завод терминалов</small></span></a>
+          <p>Российский производитель вендингового оборудования с 2014 года.</p>
+        </div>
+        <div class="ftr__col"><h4>Каталог</h4><a href="#catalog">Терминалы для АЗС</a><a href="#catalog">Электронные кассиры</a><a href="#catalog">Для барбершопов</a><a href="#catalog">Инфокиоски</a><a href="#catalog">Комплектующие</a></div>
+        <div class="ftr__col"><h4>Компания</h4><a href="#anatomy">О заводе</a><a href="#factory">Производство</a><a href="#projects">Проекты</a><a href="#delivery">Отгрузки</a><a href="#request">Контакты</a></div>
+        <address class="ftr__col"><h4>Контакты</h4><a href="tel:+79371879227">8 (937) 187-92-27</a><a href="tel:+79179649172">8 (917) 964-91-72</a><span>г. Тольятти, ул. Индустриальная, 4</span><a href="mailto:t-vending.ns@mail.ru">t-vending.ns@mail.ru</a></address>
+      </div>
+      <p class="ftr__big" aria-hidden="true">Сделано в Тольятти</p>
+      <div class="ftr__bot"><span>© 2014–2026 Технологии Вендинга Евразия</span><span>ООО «СДЕЛАНО В ТОЛЬЯТТИ», ИНН 6382105814</span></div>
+    </div>
+  </footer>
+
+  <script src="../scripts/main.ts"></script>
+</body>
+</html>
