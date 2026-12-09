@@ -108,7 +108,7 @@ const digits = (v: string) => {
   let d = v.replace(/\D/g, '');
   if (d.startsWith('8')) d = '7' + d.slice(1);
   if (d && !d.startsWith('7')) d = '7' + d;
-  return d.slice(0, 11);
+  return d.slice(0, 12);
 };
 const fmt = (d: string) => {
   if (!d) return '';
@@ -121,7 +121,13 @@ const fmt = (d: string) => {
   if (p.length > 8) s += '-' + p.slice(8, 10);
   return s;
 };
-tel.addEventListener('input', () => { tel.value = fmt(digits(tel.value)); validate(tel, false); });
+tel.addEventListener('input', () => {
+  let d = digits(tel.value);
+  // после автоподставленного «+7 (» первая введённая 8 или 7 считается кодом страны
+  if (d.length >= 2 && (d[1] === '8' || d[1] === '7') && (d.length === 2 || d.length === 12)) d = d[0] + d.slice(2);
+  tel.value = fmt(d.slice(0, 11));
+  validate(tel, false);
+});
 tel.addEventListener('focus', () => { if (!tel.value) tel.value = '+7 ('; });
 tel.addEventListener('blur', () => { if (digits(tel.value).length <= 1) tel.value = ''; });
 name.addEventListener('input', () => validate(name, false));
@@ -139,7 +145,7 @@ function validate(input: HTMLInputElement, strict = true): boolean {
     if (v.length < 2) msg = strict || v.length ? 'Как к вам обращаться?' : '';
   } else if (input === tel) {
     const d = digits(tel.value);
-    if (d.length < 11) msg = strict ? 'Введите номер полностью: +7 (XXX) XXX-XX-XX' : '';
+    if (d.length < 11 || d.length > 11) msg = strict ? 'Введите номер полностью: +7 (XXX) XXX-XX-XX' : '';
   }
   if (!strict && !msg) setErr(input, '');
   if (strict) setErr(input, msg);
