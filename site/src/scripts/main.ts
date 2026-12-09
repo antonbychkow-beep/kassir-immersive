@@ -142,7 +142,7 @@ function validate(input: HTMLInputElement, strict = true): boolean {
   let msg = '';
   if (input === name) {
     const v = name.value.trim();
-    if (v.length < 2) msg = strict || v.length ? 'Как к вам обращаться?' : '';
+    if (v.length === 1) msg = 'Имя слишком короткое';
   } else if (input === tel) {
     const d = digits(tel.value);
     if (d.length < 11 || d.length > 11) msg = strict ? 'Введите номер полностью: +7 (XXX) XXX-XX-XX' : '';
@@ -183,7 +183,7 @@ form.addEventListener('submit', async (e) => {
     } else {
       await new Promise((r) => setTimeout(r, 900));
     }
-    $('[data-name]', form)!.textContent = data.name;
+    $('[data-name]', form)!.textContent = data.name ? ', ' + data.name : '';
     $('[data-phone]', form)!.textContent = data.phone;
     $('.form__main', form)!.hidden = true;
     $('.form__ok', form)!.hidden = false;
@@ -200,48 +200,48 @@ $('[data-reset]', form)?.addEventListener('click', () => {
   name.focus();
 });
 
-/* ---------- immersive: particle globe (Тольятти → 80+ городов) ---------- */
+/* ---------- immersive: глобус с настоящими контурами (Россия подсвечена, Тольятти -> города) ---------- */
+import land from '../data/land.json';
+
 (function globe() {
   const box = $('#globe');
   const cv = box?.querySelector('canvas');
   if (!box || !cv) return;
   const ctx = cv.getContext('2d')!;
   const PI = Math.PI;
-  let seed = 7;
+  let seed = 11;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   const ss = (a: number, b: number, x: number) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const ll = (la: number, lo: number, r = 1): [number, number, number] => {
     la *= PI / 180; lo *= PI / 180;
     return [r * Math.cos(la) * Math.sin(lo), r * Math.sin(la), r * Math.cos(la) * Math.cos(lo)];
   };
-  type P = { b: [number, number, number]; k: 0 | 1 | 2 | 3; s: number; d: number; sx: number; sy: number; arc?: number; t?: number; sp?: number };
+  type P = { b: [number, number, number]; k: 0 | 1 | 2 | 3 | 4 | 5; s: number; d: number; sx: number; sy: number; arc?: number; t?: number; sp?: number };
   const pts: P[] = [];
   const small = innerWidth < 760;
-  const NS = small ? 1100 : 1700;
-  // сфера
-  for (let i = 0; i < NS; i++) {
-    const y = 1 - (2 * (i + 0.5)) / NS, r = Math.sqrt(1 - y * y), th = i * 2.39996;
-    pts.push({ b: [Math.cos(th) * r, y, Math.sin(th) * r], k: 0, s: 0.6 + rnd() * 0.8, d: rnd(), sx: 0, sy: 0 });
-  }
-  // города (условная раскладка по территории РФ и СНГ, иллюстрация)
-  const home: [number, number] = [53.5, 49.4];
+  const thin = small ? 2 : 1; // на телефоне берём каждую вторую точку
+  const mk = (b: [number, number, number], k: P['k'], s: number): P => ({ b, k, s, d: rnd(), sx: (rnd() - 0.5) * 2.6, sy: (rnd() - 0.5) * 2.6 });
+  // 0 суша мира, 1 СНГ, 2 Россия, 3 города, 4 лучи, 5 Тольятти
+  (land.land as number[][]).forEach((p, i) => { if (i % thin === 0) pts.push(mk(ll(p[0] / 10, p[1] / 10, 1), 0, 1)); });
+  (land.cis as number[][]).forEach((p, i) => { if (i % thin === 0) pts.push(mk(ll(p[0] / 10, p[1] / 10, 1), 1, 1)); });
+  const ruPts = land.ru as number[][];
+  ruPts.forEach((p, i) => { if (i % thin === 0) pts.push(mk(ll(p[0] / 10, p[1] / 10, 1), 2, 1)); });
+  // «города отгрузки» (условно): случайные точки внутри России и СНГ
+  const cityPool = [...ruPts, ...(land.cis as number[][])];
   const cities: [number, number][] = [];
-  for (let i = 0; i < 82; i++) cities.push([41 + rnd() * 26, 22 + rnd() * (i % 3 === 0 ? 118 : 72)]);
-  cities.forEach((c) => {
-    for (let j = 0; j < 3; j++) pts.push({ b: ll(c[0] + (rnd() - 0.5) * 0.6, c[1] + (rnd() - 0.5) * 0.6, 1.005), k: 1, s: 1.2 + rnd(), d: rnd(), sx: 0, sy: 0 });
-  });
-  // дуги: частицы бегут от Тольятти к городам
+  for (let i = 0; i < 82; i++) { const p = cityPool[Math.floor(rnd() * cityPool.length)]; cities.push([p[0] / 10, p[1] / 10]); }
+  cities.forEach((c) => { for (let j = 0; j < 4; j++) pts.push(mk(ll(c[0] + (rnd() - 0.5) * 0.5, c[1] + (rnd() - 0.5) * 0.5, 1.004), 3, 1.4 + rnd())); });
+  const home: [number, number] = [53.5, 49.4];
   const arcs = cities.map((c) => {
     const a = ll(home[0], home[1]), b = ll(c[0], c[1]);
     const len = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
-    return { a, b, h: 0.08 + len * 0.55 };
+    return { a, b, h: 0.05 + len * 0.4 };
   });
   arcs.forEach((_, ai) => {
-    const n = small ? 6 : 9;
-    for (let j = 0; j < n; j++) pts.push({ b: [0, 0, 0], k: 2, s: 1 + rnd() * 0.8, d: rnd(), sx: 0, sy: 0, arc: ai, t: j / n + rnd() * 0.05, sp: 0.08 + rnd() * 0.06 });
+    const n = small ? 5 : 8;
+    for (let j = 0; j < n; j++) { const p = mk([0, 0, 0], 4, 1.2 + rnd() * 0.8); p.arc = ai; p.t = j / n + rnd() * 0.05; p.sp = 0.07 + rnd() * 0.05; pts.push(p); }
   });
-  for (let j = 0; j < 40; j++) pts.push({ b: ll(home[0] + (rnd() - 0.5) * 1.2, home[1] + (rnd() - 0.5) * 1.2, 1.01), k: 3, s: 1.6 + rnd(), d: rnd(), sx: 0, sy: 0 });
-  pts.forEach((p) => { p.sx = (rnd() - 0.5) * 2.6; p.sy = (rnd() - 0.5) * 2.6; });
+  for (let j = 0; j < 40; j++) pts.push(mk(ll(home[0] + (rnd() - 0.5) * 1.4, home[1] + (rnd() - 0.5) * 1.4, 1.01), 5, 2 + rnd()));
 
   const arcPos = (ai: number, t: number): [number, number, number] => {
     const { a, b, h } = arcs[ai];
@@ -278,8 +278,10 @@ $('[data-reset]', form)?.addEventListener('click', () => {
   }, { threshold: 0.05 });
   io.observe(box);
 
-  const L0 = 72 * PI / 180, LA0 = 42 * PI / 180;
-  const COL = ['#7f8aa8', '#ff7200', '#ffa04a', '#ffffff'];
+  const L0 = 72 * PI / 180, LA0 = 50 * PI / 180;
+  // цвета: суша мира, СНГ, Россия, города, лучи, Тольятти
+  const COL = ['#8d9bc0', '#c7a37a', '#ff8a24', '#ffd9a8', '#ffb25c', '#ffffff'];
+  const ORDER = [0, 1, 2, 4, 3, 5];
 
   function frame(now: number) {
     raf = 0;
@@ -287,55 +289,98 @@ $('[data-reset]', form)?.addEventListener('click', () => {
     const t = reduce ? 0 : (now - start) / 1000;
     const intro = reduce ? 1 : t / 2.2;
     sx += (tx - sx) * 0.06; sy += (ty - sy) * 0.06;
-    const ry = -L0 + Math.sin(t * 0.2) * 0.45 + sx * 0.6;
+    const ry = -L0 + Math.sin(t * 0.22) * 0.42 + sx * 0.6;
     const rx = LA0 + sy * 0.3;
     const cy = Math.cos(ry), sy_ = Math.sin(ry), cx = Math.cos(rx), sxx = Math.sin(rx);
-    const R = Math.min(W, H) * 0.37, ox = W / 2, oy = H / 2;
+    const R = Math.min(W, H) * 0.4, ox = W / 2, oy = H / 2;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    // мягкое свечение за глобусом
-    const g = ctx.createRadialGradient(ox, oy, R * 0.2, ox, oy, R * 1.35);
-    g.addColorStop(0, 'rgba(255,114,0,0.10)'); g.addColorStop(1, 'rgba(255,114,0,0)');
+    // сфера-подложка и свечение
+    const g = ctx.createRadialGradient(ox, oy, R * 0.3, ox, oy, R * 1.4);
+    g.addColorStop(0, 'rgba(255,114,0,0.16)'); g.addColorStop(0.7, 'rgba(255,114,0,0.05)'); g.addColorStop(1, 'rgba(255,114,0,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const bg = ctx.createRadialGradient(ox - R * 0.3, oy - R * 0.3, R * 0.1, ox, oy, R);
+    bg.addColorStop(0, 'rgba(60,70,100,0.55)'); bg.addColorStop(1, 'rgba(14,18,30,0.85)');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(ox, oy, R * 0.995, 0, PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,160,70,0.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ox, oy, R, 0, PI * 2); ctx.stroke();
     ctx.globalCompositeOperation = 'lighter';
-    const rr = 70;
+    const rr = 72;
     let hx = 0, hy = 0;
-    for (let k = 0; k < 4; k++) {
+    for (const k of ORDER) {
       ctx.fillStyle = COL[k];
       for (const p of pts) {
         if (p.k !== k) continue;
         let v = p.b;
-        if (k === 2) { p.t = ((p.t! + (reduce ? 0 : p.sp! * 0.016)) % 1); v = arcPos(p.arc!, p.t); }
-        // rotate Y then X
+        if (k === 4) { p.t = ((p.t! + (reduce ? 0 : p.sp! * 0.016)) % 1); v = arcPos(p.arc!, p.t); }
         const x1 = v[0] * cy + v[2] * sy_, z1 = -v[0] * sy_ + v[2] * cy;
         const y2 = v[1] * cx - z1 * sxx, z2 = v[1] * sxx + z1 * cx;
         let X = ox + x1 * R, Y = oy - y2 * R;
         const e = ss(0, 1, intro * 1.5 - p.d * 0.5);
         if (e < 1) { X = ox + p.sx * R + (X - ox - p.sx * R) * e; Y = oy + p.sy * R + (Y - oy - p.sy * R) * e; }
+        const front = z2 > 0;
+        if (!front && k < 3) continue; // обратную сторону суши не рисуем, чтобы карта читалась
         const dx = X - mx, dy = Y - my, dd = Math.hypot(dx, dy);
         let boost = 0;
-        if (dd < rr) { const f = (1 - dd / rr) ** 2; X += (dx / (dd + 0.01)) * f * 26; Y += (dy / (dd + 0.01)) * f * 26; boost = f; }
-        const front = z2 > 0;
-        let a: number;
-        if (k === 0) a = front ? 0.4 + z2 * 0.45 : 0.1;
-        else if (k === 2) a = (front ? 0.85 : 0.18) * Math.sin(p.t! * PI) ** 0.6;
-        else a = front ? 0.95 : 0.15;
-        a = Math.min(1, a + boost * 0.6) * (0.3 + 0.7 * e);
-        const s = p.s * (k === 0 ? 1.5 : 1.9) * (1 + boost * 1.4) * (front ? 1 : 0.7);
+        if (dd < rr) { const f = (1 - dd / rr) ** 2; X += (dx / (dd + 0.01)) * f * 24; Y += (dy / (dd + 0.01)) * f * 24; boost = f; }
+        let a: number, s: number;
+        const lim = 0.35 + 0.65 * Math.min(1, z2 * 3 + 0.2); // у края шара точки тусклее
+        if (k === 0) { a = 0.75 * lim; s = 2.1; }
+        else if (k === 1) { a = 0.85 * lim; s = 2.2; }
+        else if (k === 2) { a = 1 * lim; s = 2.6; }
+        else if (k === 4) { a = (front ? 0.95 : 0.2) * Math.sin(p.t! * PI) ** 0.6; s = p.s * 2.2; }
+        else if (k === 3) { a = front ? 1 : 0.15; s = p.s * 2.4; }
+        else { a = front ? 1 : 0.2; s = p.s * 2.6; }
+        a = Math.min(1, a + boost * 0.5) * (0.3 + 0.7 * e);
+        s *= 1 + boost * 1.2;
         ctx.globalAlpha = a;
         ctx.fillRect(X - s / 2, Y - s / 2, s, s);
-        if (k === 3 && front) { hx = X; hy = Y; }
+        if (k === 5 && front) { hx = X; hy = Y; }
       }
     }
-    // пульс над Тольятти
+    // два пульса над Тольятти
     if (hx && intro > 0.8) {
-      const ph = (t % 2) / 2;
-      ctx.globalAlpha = (1 - ph) * 0.8;
-      ctx.strokeStyle = '#ff7200'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(hx, hy, 4 + ph * 22, 0, PI * 2); ctx.stroke();
+      for (const off of [0, 0.5]) {
+        const ph = ((t / 2 + off) % 1);
+        ctx.globalAlpha = (1 - ph) * 0.9;
+        ctx.strokeStyle = '#ff7200'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(hx, hy, 4 + ph * 26, 0, PI * 2); ctx.stroke();
+      }
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     if (!reduce) raf = requestAnimationFrame(frame);
   }
 })();
+
+/* ---------- immersive: сканер-пиксели под курсором на плитках проектов ---------- */
+if (fine && !reduce) {
+  $$('.tile').forEach((tile) => {
+    const img = tile.querySelector('img') as HTMLImageElement | null;
+    if (!img) return;
+    const cv = document.createElement('canvas');
+    cv.className = 'scan-cv';
+    const scan = document.createElement('i');
+    scan.className = 'scan-lines';
+    tile.append(cv, scan);
+    const draw = () => {
+      const W = 34, H = Math.max(8, Math.round((W * tile.clientHeight) / tile.clientWidth));
+      cv.width = W; cv.height = H;
+      const x = cv.getContext('2d')!;
+      const ir = img.naturalWidth / img.naturalHeight, fr = W / H;
+      let sw = img.naturalWidth, sh = img.naturalHeight, ox = 0, oy = 0;
+      if (ir > fr) { sw = sh * fr; ox = (img.naturalWidth - sw) / 2; } else { sh = sw / fr; oy = (img.naturalHeight - sh) / 2; }
+      x.drawImage(img, ox, oy, sw, sh, 0, 0, W, H);
+      x.globalCompositeOperation = 'overlay';
+      x.fillStyle = 'rgba(255,114,0,.6)';
+      x.fillRect(0, 0, W, H);
+    };
+    const ready = () => { try { draw(); } catch { /* ignore */ } };
+    img.complete && img.naturalWidth ? ready() : img.addEventListener('load', ready, { once: true });
+    tile.addEventListener('pointermove', (e) => {
+      const r = tile.getBoundingClientRect();
+      tile.style.setProperty('--x', e.clientX - r.left + 'px');
+      tile.style.setProperty('--y', e.clientY - r.top + 'px');
+    });
+    tile.addEventListener('pointerleave', () => tile.style.setProperty('--x', '-999px'));
+  });
+}
