@@ -384,3 +384,33 @@ if (fine && !reduce) {
     tile.addEventListener('pointerleave', () => tile.style.setProperty('--x', '-999px'));
   });
 }
+
+
+// Машинка едет по дуге Тольятти → ваш город: появляется слева, исчезает справа, и так по кругу
+(() => {
+  const arc = document.querySelector<HTMLElement>('.route__arc');
+  const car = arc?.querySelector<HTMLElement>('.route__car');
+  const path = arc?.querySelector<SVGPathElement>('path');
+  if (!arc || !car || !path) return;
+  const len = path.getTotalLength(), DUR = 5200, VW = 520, VH = 140;
+  let t0 = 0, on = false, raf = 0;
+  const place = (k: number) => {
+    const w = arc.clientWidth, h = arc.clientHeight, sx = w / VW, sy = h / VH;
+    const p = path.getPointAtLength(k * len), q = path.getPointAtLength(Math.min(len, k * len + 1)), r = path.getPointAtLength(Math.max(0, k * len - 1));
+    const ang = Math.atan2((q.y - r.y) * sy, (q.x - r.x) * sx) * 180 / Math.PI;
+    car.style.transform = `translate(${p.x * sx}px, ${p.y * sy}px) rotate(${ang}deg)`;
+    car.style.opacity = String(Math.min(1, k / 0.1, (1 - k) / 0.1));
+  };
+  const tick = (now: number) => {
+    if (!on) return;
+    if (!t0) t0 = now;
+    place(((now - t0) % DUR) / DUR);
+    raf = requestAnimationFrame(tick);
+  };
+  if (reduce) { place(0.5); car.querySelectorAll('.wheel').forEach((w) => ((w as HTMLElement).style.animation = 'none')); return; }
+  new IntersectionObserver((es) => {
+    on = es[0].isIntersecting;
+    cancelAnimationFrame(raf);
+    if (on) raf = requestAnimationFrame(tick);
+  }).observe(arc);
+})();

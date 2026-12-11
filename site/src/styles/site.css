@@ -305,9 +305,10 @@ em { font-style: normal; color: var(--or); }
 .route__end { position: absolute; bottom: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--or); border: 5px solid #3a2414; box-shadow: 0 0 16px rgba(255,114,0,.8); }
 .route__end--a { left: -1px; }
 .route__end--b { right: -1px; }
-.route__truck { position: absolute; left: 50%; top: -12px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: var(--or); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(255,114,0,.15), 0 0 40px rgba(255,114,0,.8); animation: drive 4s ease-in-out infinite; }
-.route__truck svg { width: 26px; height: 26px; }
-@keyframes drive { 50% { transform: translateY(-4px) scale(1.05); } }
+.route__car { position: absolute; left: 0; top: 0; width: 58px; height: 31px; margin: -31px 0 0 -29px; color: var(--or); opacity: 0; pointer-events: none; transform-origin: 50% 100%; filter: drop-shadow(0 0 8px rgba(255,114,0,.85)); will-change: transform, opacity; }
+.route__car svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.route__car .wheel { transform-box: fill-box; transform-origin: center; animation: spin .5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .route__bottom { grid-area: bot; display: flex; align-items: center; gap: 24px; margin-top: 30px; flex-wrap: wrap; }
 .route__bottom .mono { font-size: 10px; width: 200px; }
 .chips--dark { margin: 0; }
@@ -503,9 +504,13 @@ em { font-style: normal; color: var(--or); }
   .stamp .star { width: 16px; height: 16px; }
 
   .anat, .cat, .fac, .proj, .dlv { padding-top: 70px; }
-  .anat, .fac, .proj, .dlv { padding-bottom: 70px; }
+  .fac, .proj, .dlv { padding-bottom: 70px; }
   .anat__in { grid-template-columns: 1fr; gap: 30px; }
   .anat__l .h2 { font-size: 64px; margin-bottom: 24px; }
+  .brd { display: none; }
+  .anat { padding-bottom: 40px; }
+  .anat__list li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .cat .h2 { font-size: 44px; white-space: nowrap; }
   .anat__l .txt { margin-bottom: 24px; }
   .anat__ph { max-width: 100%; order: 2; padding: 0 6px; }
   .anat__list { order: 3; }
@@ -564,7 +569,7 @@ em { font-style: normal; color: var(--or); }
   .dlv__txt { margin-top: 10px; }
   .route { padding: 24px 20px; gap: 0 16px; }
   .route__arc { height: 90px; margin-bottom: 18px; }
-  .route__truck { width: 50px; height: 50px; margin-left: -25px; top: -18px; }
+  .route__car { width: 46px; height: 25px; margin: -25px 0 0 -23px; }
   .route b { font-size: 40px; }
   .route p { font-size: 12px; }
   .route__lbl { font-size: 9px; }
