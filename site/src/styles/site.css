@@ -508,7 +508,7 @@ em { font-style: normal; color: var(--or); }
   .hero__stats b { font-size: 34px; }
   .hero__stats span { font-size: 12px; }
   .stamp { width: 100px; height: 100px; right: 16px; top: 190px; bottom: auto; }
-  .stamp span { font-size: 18px; }
+  .stamp span { font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
   .stamp .star { width: 16px; height: 16px; }
 
   .anat, .cat, .fac, .proj, .dlv { padding-top: 70px; }

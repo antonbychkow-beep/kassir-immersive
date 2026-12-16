@@ -414,3 +414,18 @@ if (fine && !reduce) {
     if (on) raf = requestAnimationFrame(tick);
   }).observe(arc);
 })();
+
+/* ---------- неразрывный пробел после коротких предлогов (без висячих предлогов) ---------- */
+(() => {
+  const re = /(^|[\s(«"—-])(в|во|на|с|со|к|ко|по|от|до|из|за|у|о|об|и|а|но|не|ни|для|при|без|под|над|про|из-за)[ \t\n]+(?=\S)/giu;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement?.closest('script,style,textarea,noscript') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  const nodes: Text[] = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+  nodes.forEach((n) => {
+    const v = n.nodeValue ?? '';
+    const r = v.replace(re, (_m, pre, w) => `${pre}${w} `).replace(re, (_m, pre, w) => `${pre}${w} `);
+    if (r !== v) n.nodeValue = r;
+  });
+})();
