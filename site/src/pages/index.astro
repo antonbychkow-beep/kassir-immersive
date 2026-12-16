@@ -3,7 +3,7 @@ import '../styles/site.css';
 
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const p = (n: string) => `${B}photos/${n}`;
-const SITE = 'https://antonbychkow-beep.github.io/kassir-immersive/';
+const SITE = import.meta.env.SITE.replace(/\/$/, '') + B;
 
 const title = 'Ваш Кассир: терминалы самообслуживания от производителя из Тольятти';
 const description =
@@ -472,7 +472,8 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
                 <i class="seg__thumb" aria-hidden="true"></i>
               </div>
             </fieldset>
-            <label class="agree"><input type="checkbox" name="agree" id="f-agree" required /><span class="box">{<Fragment set:html={check} />}</span>Согласен с политикой конфиденциальности</label>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="agree"><input type="checkbox" name="agree" id="f-agree" required /><span class="box">{<Fragment set:html={check} />}</span>Согласен с <a href={`${B}privacy/`} target="_blank" rel="noopener">политикой конфиденциальности</a></label>
             <span class="err err--agree" aria-live="polite"></span>
             <button class="submit" type="submit"><span>Отправить заявку</span><span class="submit__ic">{<Fragment set:html={arrow} />}</span></button>
             <p class="form__note mono">Не передаём данные третьим лицам</p>
@@ -500,7 +501,7 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
         <address class="ftr__col"><h4>Контакты</h4><a href="tel:+79371879227">8 (937) 187-92-27</a><a href="tel:+79179649172">8 (917) 964-91-72</a><span>г. Тольятти, ул. Индустриальная, 4</span><a href="mailto:t-vending.ns@mail.ru">t-vending.ns@mail.ru</a></address>
       </div>
       <p class="ftr__big" aria-hidden="true">Сделано в Тольятти</p>
-      <div class="ftr__bot"><span>© 2014–2026 Технологии Вендинга Евразия</span><span>ООО «СДЕЛАНО В ТОЛЬЯТТИ», ИНН 6382105814</span><a class="ftr__credit" href="https://xn--80aakdrojgeg6i.xn--p1ai/" target="_blank" rel="noopener">Создание сайта</a></div>
+      <div class="ftr__bot"><span>© 2014–2026 Технологии Вендинга Евразия</span><span>ООО «СДЕЛАНО В ТОЛЬЯТТИ», ИНН 6382105814</span><a href={`${B}privacy/`}>Политика конфиденциальности</a><a class="ftr__credit" href="https://xn--80aakdrojgeg6i.xn--p1ai/" target="_blank" rel="noopener">Создание сайта</a></div>
     </div>
   </footer>
 

@@ -626,3 +626,19 @@ em { font-style: normal; color: var(--or); }
 .scan-cv { image-rendering: pixelated; }
 .scan-lines { background: repeating-linear-gradient(0deg, rgba(255,114,0,.3) 0 2px, transparent 2px 6px); mix-blend-mode: screen; }
 .tile figcaption { z-index: 3; }
+
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.agree a { text-decoration: underline; text-underline-offset: 3px; }
+.ftr__bot a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== страница документа (политика) ===== */
+.doc__hdr { display: flex; align-items: center; justify-content: space-between; height: 96px; border-bottom: 1px solid var(--line); }
+.doc__main { max-width: 860px !important; padding-top: 56px; padding-bottom: 96px; }
+.doc__main .h2 { margin-bottom: 36px; }
+.doc__main h2:not(.h2) { font: 800 30px/1.1 var(--disp); text-transform: uppercase; margin: 40px 0 14px; }
+.doc__main p, .doc__main li { color: rgba(255,255,255,.82); margin-bottom: 12px; }
+.doc__main ul { list-style: disc; padding-left: 22px; margin-bottom: 12px; }
+.doc__main a { color: var(--or); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .doc__hdr { height: 72px; } .doc__main { padding-top: 36px; } .doc__main h2:not(.h2) { font-size: 26px; } }
+.doc__main .h2 { font-size: clamp(38px, 6vw, 72px); }
+.doc__main .h2 { overflow-wrap: anywhere; hyphens: auto; }

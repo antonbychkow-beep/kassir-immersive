@@ -155,7 +155,7 @@ agree.addEventListener('change', () => { if (agree.checked) $('.err--agree', for
 
 // Куда отправлять заявки: укажите URL обработчика (CRM, Formspree, свой бэкенд).
 // Пока пусто, форма работает в демо-режиме и показывает экран успеха.
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT: string = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -175,6 +175,8 @@ form.addEventListener('submit', async (e) => {
     phone: tel.value,
     interest: $$<HTMLInputElement>('input[name="interest"]:checked', form).map((i) => i.value),
     who: ($<HTMLInputElement>('input[name="who"]:checked', form))?.value,
+    website: ($<HTMLInputElement>('input[name="website"]', form))?.value || '',
+    page: location.href,
   };
   try {
     if (FORM_ENDPOINT) {
