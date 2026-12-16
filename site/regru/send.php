@@ -2,6 +2,7 @@
 // Приём заявок с сайта: отправляет письмо на почту отдела продаж.
 // Лежит в корне сайта рядом с index.html, форма шлёт JSON на /send.php.
 declare(strict_types=1);
+date_default_timezone_set('Europe/Moscow');
 
 const TO      = 't-vending.ns@mail.ru';
 const FROM    = 'noreply@xn--80aae0ai2bfa3d.xn--p1ai'; // отправитель на домене сайта (почтовый ящик создайте в панели)
@@ -44,13 +45,24 @@ $body = "Новая заявка с сайта\n\n"
       . "Время: " . date('d.m.Y H:i') . " (МСК)\n"
       . "Согласие на обработку данных: получено\n";
 
+$host = $_SERVER['HTTP_HOST'] ?? 'xn--80aae0ai2bfa3d.xn--p1ai';
 $headers = [
-  'From' => FROM,
+  'From' => '=?UTF-8?B?' . base64_encode('Ваш Кассир, заявки с сайта') . '?= <' . FROM . '>',
+  'Reply-To' => FROM,
+  'Date' => date('r'),
+  'Message-ID' => '<' . bin2hex(random_bytes(12)) . '@' . $host . '>',
   'Content-Type' => 'text/plain; charset=UTF-8',
+  'Content-Transfer-Encoding' => '8bit',
   'MIME-Version' => '1.0',
-  'X-Mailer' => 'kassir-form',
 ];
-$ok = mail(TO, '=?UTF-8?B?' . base64_encode(SUBJECT) . '?=', $body, $headers);
+// -f задаёт адрес отправителя в конверте (return-path): он совпадает с доменом сайта, это важно для SPF и доставки
+$ok = mail(TO, '=?UTF-8?B?' . base64_encode(SUBJECT) . '?=', $body, $headers, '-f' . FROM);
+
+// резервная копия заявки на сервере: если письмо не дошло, заявка не потеряется
+$dir = __DIR__ . '/_leads';
+if (!is_dir($dir)) { @mkdir($dir, 0750); @file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n"); }
+@file_put_contents($dir . '/leads.log', '[' . date('c') . '] ' . ($ok ? 'sent' : 'MAIL_FAILED') . ' | ' . str_replace("\n", ' | ', trim($body)) . "\n", FILE_APPEND | LOCK_EX);
 
 if ($ok) { @touch($lock); out(200, ['ok' => true]); }
-out(500, ['ok' => false]);
+// письмо не ушло, но заявка сохранена: посетителю показываем успех, а не просим звонить зря
+out(200, ['ok' => true, 'queued' => true]);
