@@ -226,8 +226,8 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
           <a class="btn btn--ghost btn--lg" href="#catalog">Смотреть каталог</a>
         </div>
         <ul class="hero__stats">
-          <li><b>80+</b><span>городов РФ и СНГ</span></li>
-          <li><b>100%</b><span>тест перед отгрузкой</span></li>
+          <li><b><span data-count="80">80</span>+</b><span>городов РФ и СНГ</span></li>
+          <li><b><span data-count="100">100</span>%</b><span>тест перед отгрузкой</span></li>
           <li><b>24/7</b><span>без персонала</span></li>
         </ul>
       </div>
@@ -277,7 +277,7 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
         <div class="sec-head">
           <div>
             <p class="kicker"><span class="kicker__box">03</span>Каталог</p>
-            <h2 class="h2 h2--ink">Оборудование<br />под <span class="h2__pill"><img src={p('pill.webp')} alt="" width="500" height="667" loading="lazy" /></span> <em>задачу</em></h2>
+            <h2 class="h2 h2--ink">Оборудование<br />под <span class="h2__pill" aria-hidden="true">{['pill.webp', 'cat-azs.webp', 'cat-kassir.webp', 'cat-barber.webp'].map((n) => <img src={p(n)} alt="" width="500" height="667" loading="lazy" />)}</span> <em>задачу</em></h2>
           </div>
           <p class="sec-head__txt">Три направления, с которых чаще всего начинают. Корпус, табличку и ПО собираем под ваш бизнес.</p>
         </div>
@@ -319,8 +319,8 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
             <p class="kicker"><span class="kicker__box">04</span>Производство</p>
             <h2 class="h2">Производим,<br />тестируем<br /><em>и отгружаем сами</em></h2>
           </div>
-          <div class="fac__twelve">
-            <div class="outline-num" aria-hidden="true">12</div>
+          <div class="fac__twelve reveal">
+            <div class="outline-num" aria-hidden="true"><span data-count="12">12</span></div>
             <p class="mono">Лет делаем терминалы<br />на своём заводе</p>
             <p class="txt">Не перепродаём чужое: от чертежа корпуса до упаковки всё проходит через наш цех. Поэтому знаем каждый винт и отвечаем за сроки.</p>
           </div>
@@ -473,7 +473,7 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
               </div>
             </fieldset>
             <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <label class="agree"><input type="checkbox" name="agree" id="f-agree" required /><span class="box">{<Fragment set:html={check} />}</span>Согласен с <a href={`${B}privacy/`} target="_blank" rel="noopener">политикой конфиденциальности</a></label>
+            <label class="agree"><input type="checkbox" name="agree" id="f-agree" required /><span class="box">{<Fragment set:html={check} />}</span><span class="agree__t">Согласен с <a href={`${B}privacy/`} target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
             <span class="err err--agree" aria-live="polite"></span>
             <button class="submit" type="submit"><span>Отправить заявку</span><span class="submit__ic">{<Fragment set:html={arrow} />}</span></button>
             <p class="form__note mono">Не передаём данные третьим лицам</p>
@@ -504,6 +504,14 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
       <div class="ftr__bot"><span>© 2014–2026 Технологии Вендинга Евразия</span><span>ООО «СДЕЛАНО В ТОЛЬЯТТИ», ИНН 6382105814</span><a href={`${B}privacy/`}>Политика конфиденциальности</a><a class="ftr__credit" href="https://xn--80aakdrojgeg6i.xn--p1ai/" target="_blank" rel="noopener">Создание сайта</a></div>
     </div>
   </footer>
+
+  <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Уведомление о cookies" hidden>
+    <p>Мы используем cookies и сервис «Яндекс Метрика», чтобы сайт работал лучше. Продолжая пользоваться сайтом, вы соглашаетесь с <a href={`${B}privacy/`}>политикой конфиденциальности</a>.</p>
+    <div class="cookie__btns">
+      <button type="button" class="btn btn--sm" data-cookie="yes">Принять</button>
+      <button type="button" class="btn btn--sm btn--ghost" data-cookie="no">Только необходимые</button>
+    </div>
+  </div>
 
   <script src="../scripts/main.ts"></script>
 </body>

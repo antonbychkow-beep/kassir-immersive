@@ -9,9 +9,6 @@ let lastY = scrollY;
 const onScroll = () => {
   const y = scrollY;
   hdr.classList.toggle('is-solid', y > 40);
-  const menuOpen = burger?.getAttribute('aria-expanded') === 'true';
-  hdr.classList.toggle('is-hidden', !menuOpen && y > 600 && y > lastY + 4);
-  if (y < lastY - 4) hdr.classList.remove('is-hidden');
   lastY = y;
 };
 addEventListener('scroll', onScroll, { passive: true });
@@ -22,6 +19,7 @@ const setMenu = (open: boolean) => {
   burger?.setAttribute('aria-expanded', String(open));
   burger?.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   if (mnav) mnav.hidden = !open;
+  document.documentElement.classList.toggle('menu-open', open);
   document.body.style.overflow = open ? 'hidden' : '';
   hdr.classList.toggle('is-solid', open || scrollY > 40);
 };
@@ -29,16 +27,6 @@ burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expand
 mnav?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 onScroll();
-
-/* active nav link */
-const links = $$<HTMLAnchorElement>('.nav a');
-const secObs = new IntersectionObserver((es) => {
-  es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    links.forEach((a) => a.classList.toggle('is-active', a.hash === '#' + e.target.id));
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-['catalog', 'anatomy', 'projects', 'delivery', 'factory', 'request'].forEach((id) => { const el = document.getElementById(id); if (el) secObs.observe(el); });
 
 /* ---------- reveal + counters ---------- */
 const rev = new IntersectionObserver((es) => {
@@ -110,6 +98,7 @@ const digits = (v: string) => {
   if (d && !d.startsWith('7')) d = '7' + d;
   return d.slice(0, 12);
 };
+const digitsRaw = (v: string) => v.replace(/\D/g, '');
 const fmt = (d: string) => {
   if (!d) return '';
   const p = d.slice(1);
@@ -121,15 +110,32 @@ const fmt = (d: string) => {
   if (p.length > 8) s += '-' + p.slice(8, 10);
   return s;
 };
-tel.addEventListener('input', () => {
+let prevD = '';
+tel.addEventListener('input', (e) => {
+  const ie = e as InputEvent;
+  const caret = tel.selectionStart ?? tel.value.length;
+  // сколько цифр стоит левее курсора
+  let idx = digitsRaw(tel.value.slice(0, caret)).length;
   let d = digits(tel.value);
+  // если код страны «7» подставлен автоматически, он добавляет одну цифру слева от курсора
+  if (d.length > digitsRaw(tel.value).length) idx++;
+  // стёрли только символ оформления (скобку, пробел, дефис): удаляем ближайшую цифру
+  if (ie.inputType === 'deleteContentBackward' && d === prevD && idx > 0) { d = d.slice(0, idx - 1) + d.slice(idx); idx--; }
+  else if (ie.inputType === 'deleteContentForward' && d === prevD && idx < d.length) { d = d.slice(0, idx) + d.slice(idx + 1); }
   // после автоподставленного «+7 (» первая введённая 8 или 7 считается кодом страны
-  if (d.length >= 2 && (d[1] === '8' || d[1] === '7') && (d.length === 2 || d.length === 12)) d = d[0] + d.slice(2);
-  tel.value = fmt(d.slice(0, 11));
+  if (d.length >= 2 && (d[1] === '8' || d[1] === '7') && (d.length === 2 || d.length === 12)) { d = d[0] + d.slice(2); idx = Math.max(1, idx - 1); }
+  d = d.slice(0, 11);
+  const out = fmt(d);
+  tel.value = out;
+  // возвращаем курсор после idx-й цифры
+  let pos = 0, seen = 0;
+  if (idx > 0) { for (; pos < out.length; pos++) { if (/\d/.test(out[pos])) seen++; if (seen === idx) { pos++; break; } } } else pos = out.length ? Math.min(out.length, 4) : 0;
+  tel.setSelectionRange(pos, pos);
+  prevD = d;
   validate(tel, false);
 });
-tel.addEventListener('focus', () => { if (!tel.value) tel.value = '+7 ('; });
-tel.addEventListener('blur', () => { if (digits(tel.value).length <= 1) tel.value = ''; });
+tel.addEventListener('focus', () => { if (!tel.value) { tel.value = '+7 ('; prevD = '7'; } });
+tel.addEventListener('blur', () => { if (digits(tel.value).length <= 1) { tel.value = ''; prevD = ''; } });
 name.addEventListener('input', () => validate(name, false));
 
 function setErr(input: HTMLInputElement, msg: string) {
@@ -185,6 +191,7 @@ form.addEventListener('submit', async (e) => {
     } else {
       await new Promise((r) => setTimeout(r, 900));
     }
+    goal('lead_sent');
     $('[data-name]', form)!.textContent = data.name ? ', ' + data.name : '';
     $('[data-phone]', form)!.textContent = data.phone;
     $('.form__main', form)!.hidden = true;
@@ -431,3 +438,50 @@ if (fine && !reduce) {
     if (r !== v) n.nodeValue = r;
   });
 })();
+
+
+/* ---------- cookies, «Яндекс Метрика» и цели ---------- */
+// ID счётчика задаётся при сборке (PUBLIC_YM_ID). Пока он пуст, счётчик не подключается.
+const YM_ID = Number(import.meta.env.PUBLIC_YM_ID || 0);
+const CK = 'kassir-cookie-consent';
+const w = window as any;
+
+function loadMetrika() {
+  if (!YM_ID || w.__ymLoaded) return;
+  w.__ymLoaded = true;
+  w.ym = w.ym || function () { (w.ym.a = w.ym.a || []).push(arguments); };
+  w.ym.l = Date.now();
+  const sc = document.createElement('script');
+  sc.async = true;
+  sc.src = 'https://mc.yandex.ru/metrika/tag.js';
+  document.head.appendChild(sc);
+  w.ym(YM_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+}
+function goal(name: string) {
+  if (YM_ID && typeof w.ym === 'function' && w.__ymLoaded) w.ym(YM_ID, 'reachGoal', name);
+}
+
+const ckBox = $('#cookie');
+const consent = (() => { try { return localStorage.getItem(CK); } catch { return null; } })();
+if (consent === 'yes') loadMetrika();
+else if (!consent && ckBox) setTimeout(() => { ckBox.hidden = false; }, 1200);
+ckBox?.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('[data-cookie]');
+  if (!b) return;
+  const v = b.dataset.cookie!;
+  try { localStorage.setItem(CK, v); } catch { /* приватный режим */ }
+  ckBox.hidden = true;
+  if (v === 'yes') loadMetrika();
+});
+
+// цели: звонок, письмо, кнопки «оставить заявку», начало заполнения формы
+document.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a');
+  if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (h.startsWith('tel:')) goal('phone_click');
+  else if (h.startsWith('mailto:')) goal('email_click');
+  else if (h === '#request') goal('cta_click');
+});
+let formStarted = false;
+form.addEventListener('focusin', () => { if (!formStarted) { formStarted = true; goal('form_start'); } });
