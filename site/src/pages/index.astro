@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import Cookie from '../components/Cookie.astro';
 
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const p = (n: string) => `${B}photos/${n}`;
@@ -226,8 +227,8 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
           <a class="btn btn--ghost btn--lg" href="#catalog">Смотреть каталог</a>
         </div>
         <ul class="hero__stats">
-          <li><b><span data-count="80">80</span>+</b><span>городов РФ и СНГ</span></li>
-          <li><b><span data-count="100">100</span>%</b><span>тест перед отгрузкой</span></li>
+          <li><b>80+</b><span>городов РФ и СНГ</span></li>
+          <li><b>100%</b><span>тест перед отгрузкой</span></li>
           <li><b>24/7</b><span>без персонала</span></li>
         </ul>
       </div>
@@ -505,13 +506,7 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
     </div>
   </footer>
 
-  <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Уведомление о cookies" hidden>
-    <p>Мы используем cookies и сервис «Яндекс Метрика», чтобы сайт работал лучше. Продолжая пользоваться сайтом, вы соглашаетесь с <a href={`${B}privacy/`}>политикой конфиденциальности</a>.</p>
-    <div class="cookie__btns">
-      <button type="button" class="btn btn--sm" data-cookie="yes">Принять</button>
-      <button type="button" class="btn btn--sm btn--ghost" data-cookie="no">Только необходимые</button>
-    </div>
-  </div>
+  <Cookie />
 
   <script src="../scripts/main.ts"></script>
 </body>

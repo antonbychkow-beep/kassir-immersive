@@ -1,3 +1,5 @@
+import { goal } from './track';
+
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T | null;
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as T[];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -191,7 +193,8 @@ form.addEventListener('submit', async (e) => {
     } else {
       await new Promise((r) => setTimeout(r, 900));
     }
-    goal('lead_sent');
+    // цель «заявка отправлена», затем страница «Спасибо» (на ней тоже цель по адресу)
+    goal('lead_sent', () => { location.href = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}spasibo/`; });
     $('[data-name]', form)!.textContent = data.name ? ', ' + data.name : '';
     $('[data-phone]', form)!.textContent = data.phone;
     $('.form__main', form)!.hidden = true;
@@ -439,49 +442,5 @@ if (fine && !reduce) {
   });
 })();
 
-
-/* ---------- cookies, «Яндекс Метрика» и цели ---------- */
-// ID счётчика задаётся при сборке (PUBLIC_YM_ID). Пока он пуст, счётчик не подключается.
-const YM_ID = Number(import.meta.env.PUBLIC_YM_ID || 0);
-const CK = 'kassir-cookie-consent';
-const w = window as any;
-
-function loadMetrika() {
-  if (!YM_ID || w.__ymLoaded) return;
-  w.__ymLoaded = true;
-  w.ym = w.ym || function () { (w.ym.a = w.ym.a || []).push(arguments); };
-  w.ym.l = Date.now();
-  const sc = document.createElement('script');
-  sc.async = true;
-  sc.src = 'https://mc.yandex.ru/metrika/tag.js';
-  document.head.appendChild(sc);
-  w.ym(YM_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
-}
-function goal(name: string) {
-  if (YM_ID && typeof w.ym === 'function' && w.__ymLoaded) w.ym(YM_ID, 'reachGoal', name);
-}
-
-const ckBox = $('#cookie');
-const consent = (() => { try { return localStorage.getItem(CK); } catch { return null; } })();
-if (consent === 'yes') loadMetrika();
-else if (!consent && ckBox) setTimeout(() => { ckBox.hidden = false; }, 1200);
-ckBox?.addEventListener('click', (e) => {
-  const b = (e.target as HTMLElement).closest<HTMLElement>('[data-cookie]');
-  if (!b) return;
-  const v = b.dataset.cookie!;
-  try { localStorage.setItem(CK, v); } catch { /* приватный режим */ }
-  ckBox.hidden = true;
-  if (v === 'yes') loadMetrika();
-});
-
-// цели: звонок, письмо, кнопки «оставить заявку», начало заполнения формы
-document.addEventListener('click', (e) => {
-  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a');
-  if (!a) return;
-  const h = a.getAttribute('href') || '';
-  if (h.startsWith('tel:')) goal('phone_click');
-  else if (h.startsWith('mailto:')) goal('email_click');
-  else if (h === '#request') goal('cta_click');
-});
 let formStarted = false;
 form.addEventListener('focusin', () => { if (!formStarted) { formStarted = true; goal('form_start'); } });

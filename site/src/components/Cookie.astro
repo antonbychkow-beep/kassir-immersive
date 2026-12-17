@@ -1,0 +1,8 @@
+---
+const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+  <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Уведомление о cookies" hidden>
+    <button type="button" class="cookie__x" data-cookie="no" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+    <p>Мы используем cookies и сервис «Яндекс Метрика», чтобы сайт работал лучше. Продолжая пользоваться сайтом, вы соглашаетесь с <a href={`${B}privacy/`}>политикой конфиденциальности</a>.</p>
+    <button type="button" class="btn btn--sm cookie__ok" data-cookie="yes">Принять</button>
+  </div>

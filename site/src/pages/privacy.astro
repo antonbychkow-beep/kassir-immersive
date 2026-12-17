@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import Cookie from '../components/Cookie.astro';
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const SITE = import.meta.env.SITE.replace(/\/$/, '') + B;
 const title = 'Политика конфиденциальности | Ваш Кассир';
@@ -67,5 +68,7 @@ const updated = '16 декабря 2026 г.';
     <h2>9. Изменения политики</h2>
     <p>Актуальная редакция всегда доступна на этой странице. Дата последнего обновления указана вверху.</p>
   </main>
+  <Cookie />
+  <script src="../scripts/track.ts"></script>
 </body>
 </html>

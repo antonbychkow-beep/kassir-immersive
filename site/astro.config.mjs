@@ -10,7 +10,7 @@ export default defineConfig({
   base: regru ? '/' : '/kassir-immersive',
   outDir: regru ? 'dist-regru' : 'dist',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/spasibo') })],
   build: { inlineStylesheets: 'auto', assets: '_astro' },
   compressHTML: true,
 });

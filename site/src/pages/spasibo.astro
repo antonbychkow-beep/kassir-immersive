@@ -1,0 +1,38 @@
+---
+import '../styles/site.css';
+import Cookie from '../components/Cookie.astro';
+const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const title = 'Заявка принята | Ваш Кассир';
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0A0D14" />
+  <link rel="icon" type="image/png" href={`${B}photos/logo.png`} />
+  <link rel="stylesheet" href={`${B}fonts/fonts.css`} />
+</head>
+<body class="doc">
+  <header class="doc__hdr wrap">
+    <a class="logo" href={B} aria-label="Ваш Кассир, на главную">
+      <img src={`${B}photos/logo.png`} alt="" width="44" height="44" />
+      <span><b>Ваш Кассир</b><small>терминалы самообслуживания<br />для вашего бизнеса</small></span>
+    </a>
+  </header>
+  <main class="wrap thanks">
+    <p class="kicker"><span class="kicker__box">Готово</span>Заявка принята</p>
+    <h1 class="h2">Спасибо!<br /><em>Свяжемся с вами</em></h1>
+    <p class="thanks__txt">Менеджер позвонит в рабочее время, уточнит задачу и подготовит расчёт. Если вопрос срочный, позвоните сами.</p>
+    <div class="thanks__tels">
+      <div><span class="mono">Отдел продаж</span><a href="tel:+79371879227">8 (937) 187-92-27</a></div>
+      <div><span class="mono">Отдел закупок</span><a href="tel:+79179649172">8 (917) 964-91-72</a></div>
+    </div>
+    <a class="btn" href={B}>Вернуться на сайт</a>
+  </main>
+  <Cookie />
+  <script src="../scripts/track.ts"></script>
+</body>
+</html>
