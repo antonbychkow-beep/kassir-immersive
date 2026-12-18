@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /send.php
+Disallow: /_leads/
+Sitemap: https://xn--80aae0ai2bfa3d.xn--p1ai/sitemap-index.xml
