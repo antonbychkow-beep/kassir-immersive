@@ -194,7 +194,7 @@ form.addEventListener('submit', async (e) => {
       await new Promise((r) => setTimeout(r, 900));
     }
     // цель «заявка отправлена», затем страница «Спасибо» (на ней тоже цель по адресу)
-    goal('lead_sent', () => { location.href = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}thanks/`; });
+    goal('lead_sent', () => { location.href = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}spasibo/`; });
     $('[data-name]', form)!.textContent = data.name ? ', ' + data.name : '';
     $('[data-phone]', form)!.textContent = data.phone;
     $('.form__main', form)!.hidden = true;
