@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import Cookie from '../components/Cookie.astro';
+import Metrika from '../components/Metrika.astro';
 
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const p = (n: string) => `${B}photos/${n}`;
@@ -507,6 +508,7 @@ const check = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 
   </footer>
 
   <Cookie />
+  <Metrika />
 
   <script src="../scripts/main.ts"></script>
 </body>

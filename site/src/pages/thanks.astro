@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import Cookie from '../components/Cookie.astro';
+import Metrika from '../components/Metrika.astro';
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const title = 'Заявка принята | Ваш Кассир';
 ---
@@ -33,6 +34,7 @@ const title = 'Заявка принята | Ваш Кассир';
     <a class="btn" href={B}>Вернуться на сайт</a>
   </main>
   <Cookie />
+  <Metrika />
   <script src="../scripts/track.ts"></script>
 </body>
 </html>
